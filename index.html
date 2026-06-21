@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Night Market</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="night-shell">
+      <header class="market-header">
+        <div class="wallet">
+          <span>Credits</span>
+          <strong id="walletValue">8,240</strong>
+        </div>
+        <div class="title-block">
+          <p class="eyebrow">LIMITED DISCOUNT ROTATION</p>
+          <h1>NIGHT.MARKET</h1>
+          <span>ENDS IN 12 DAYS</span>
+        </div>
+        <button class="refresh-button" type="button" id="refreshButton">Refresh</button>
+      </header>
+
+      <section class="market-board" aria-label="Night market weapon cards">
+        <div class="market-row" id="marketRow"></div>
+      </section>
+
+      <section class="detail-panel" id="detailPanel" aria-live="polite">
+        <div>
+          <span class="detail-label">Selected Offer</span>
+          <h2 id="detailName">Select a skin</h2>
+          <p id="detailCopy">Choose a weapon card to inspect the discount, tier, and final price.</p>
+        </div>
+        <button type="button" id="buyButton" disabled>Purchase</button>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="offer-card" tabindex="0">
+        <div class="offer-card__top">
+          <strong class="discount"></strong>
+          <span class="price-block">
+            <s class="old-price"></s>
+            <span class="new-price"></span>
+          </span>
+        </div>
+        <div class="weapon-stage">
+          <div class="weapon-art" aria-hidden="true">
+            <span class="weapon-part barrel"></span>
+            <span class="weapon-part body"></span>
+            <span class="weapon-part stock"></span>
+            <span class="weapon-part grip"></span>
+            <span class="weapon-part detail"></span>
+          </div>
+        </div>
+        <div class="offer-card__bottom">
+          <div>
+            <span class="weapon-name"></span>
+            <strong class="skin-name"></strong>
+          </div>
+          <span class="tier-mark"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

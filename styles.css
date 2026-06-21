@@ -1,0 +1,484 @@
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff") format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #050910;
+  --ink: #f9fbff;
+  --muted: #96a3b5;
+  --red: #ff2d1f;
+  --red-dark: #4b0506;
+  --panel: #0c1524;
+  --line: rgba(255, 255, 255, 0.14);
+  --cyan: #46d7ff;
+  --gold: #ffb15b;
+  font-family: "GMarketSans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 45, 31, 0.18), transparent 24rem),
+    radial-gradient(circle at 86% 12%, rgba(255, 45, 31, 0.14), transparent 22rem),
+    linear-gradient(120deg, #170303 0%, #070913 45%, #08101d 100%);
+  color: var(--ink);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    linear-gradient(120deg, transparent 0 48%, rgba(255, 45, 31, 0.12) 48% 49%, transparent 49%),
+    repeating-linear-gradient(105deg, rgba(255, 45, 31, 0.08) 0 1px, transparent 1px 18px);
+  mask-image: linear-gradient(90deg, black, transparent 42%, transparent 58%, black);
+}
+
+body::after {
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle, rgba(255, 45, 31, 0.38) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 18px 18px, 100% 82px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.night-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(310px, 1fr) auto;
+  min-height: 100vh;
+  width: min(1440px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 22px 0 28px;
+}
+
+.market-header {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 180px;
+  align-items: start;
+  gap: 18px;
+}
+
+.title-block {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin: 0;
+  color: var(--red);
+  font-size: clamp(40px, 7vw, 78px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-shadow: 0 8px 28px rgba(255, 45, 31, 0.28);
+}
+
+.title-block span {
+  display: block;
+  margin-top: 8px;
+  color: #d7d9df;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wallet,
+.refresh-button,
+.detail-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(6, 11, 19, 0.68);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(14px);
+}
+
+.wallet {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+}
+
+.wallet span,
+.detail-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wallet strong {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.refresh-button {
+  justify-self: end;
+  min-width: 120px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.market-board {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding: 30px 0 22px;
+}
+
+.market-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.offer-card {
+  --weapon-a: #f4f3ea;
+  --weapon-b: #e44450;
+  --weapon-c: #232d34;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(168px, 1fr) auto;
+  min-height: 342px;
+  overflow: hidden;
+  padding: 9px;
+  border: 2px solid rgba(255, 45, 31, 0.45);
+  border-radius: 0;
+  background:
+    linear-gradient(145deg, rgba(255, 45, 31, 0.16), transparent 54%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
+    #102134;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.34);
+  transform: skewX(-3deg) rotate(var(--tilt));
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.offer-card > * {
+  transform: skewX(3deg);
+}
+
+.offer-card:hover,
+.offer-card:focus-visible,
+.offer-card.is-selected {
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.48),
+    0 0 0 3px rgba(255, 45, 31, 0.18);
+  outline: none;
+  transform: skewX(-3deg) rotate(0deg) translateY(-8px);
+}
+
+.offer-card[data-tier="gold"] {
+  border-color: rgba(255, 177, 91, 0.76);
+}
+
+.offer-card[data-tier="blue"] {
+  border-color: rgba(70, 161, 255, 0.76);
+}
+
+.offer-card[data-tier="pink"] {
+  border-color: rgba(255, 93, 165, 0.76);
+}
+
+.offer-card[data-tier="teal"] {
+  border-color: rgba(43, 221, 198, 0.76);
+}
+
+.offer-card__top,
+.offer-card__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.discount {
+  color: #53ff8d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.price-block {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  color: #dce6f2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.price-block s {
+  color: #8794a6;
+}
+
+.new-price::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.weapon-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.weapon-stage::before {
+  content: "";
+  position: absolute;
+  inset: 22px 4px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent),
+    radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 52%);
+  opacity: 0.7;
+}
+
+.weapon-art {
+  position: relative;
+  width: min(100%, 230px);
+  height: 116px;
+  filter: drop-shadow(0 22px 16px rgba(0, 0, 0, 0.55));
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.weapon-part {
+  position: absolute;
+  display: block;
+  background: linear-gradient(90deg, var(--weapon-c), var(--weapon-a) 45%, var(--weapon-b));
+}
+
+.barrel {
+  left: 5%;
+  top: 47px;
+  width: 35%;
+  height: 10px;
+  clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 68%);
+}
+
+.body {
+  left: 32%;
+  top: 34px;
+  width: 46%;
+  height: 34px;
+  clip-path: polygon(0 15%, 78% 0, 100% 45%, 86% 100%, 8% 88%);
+}
+
+.stock {
+  right: 2%;
+  top: 39px;
+  width: 25%;
+  height: 29px;
+  clip-path: polygon(0 20%, 100% 0, 84% 100%, 0 80%);
+}
+
+.grip {
+  left: 50%;
+  top: 64px;
+  width: 18px;
+  height: 40px;
+  border-radius: 2px;
+  transform: skew(-13deg);
+}
+
+.detail {
+  left: 39%;
+  top: 24px;
+  width: 27%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--weapon-b), #ffffff);
+}
+
+.offer-card__bottom {
+  align-items: end;
+}
+
+.weapon-name {
+  display: block;
+  margin-bottom: 4px;
+  color: #ccd7e8;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.skin-name {
+  display: block;
+  max-width: 132px;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.tier-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #ff7db5;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.offer-card[data-tier="gold"] .tier-mark {
+  color: var(--gold);
+}
+
+.offer-card[data-tier="blue"] .tier-mark {
+  color: #62aaff;
+}
+
+.offer-card[data-tier="teal"] .tier-mark {
+  color: #2bddc6;
+}
+
+.detail-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 94px;
+  padding: 18px 20px;
+}
+
+.detail-panel h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.detail-panel p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.detail-panel button {
+  min-width: 170px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.detail-panel button:disabled {
+  cursor: not-allowed;
+  background: #303845;
+  color: #8794a6;
+}
+
+@media (max-width: 1100px) {
+  .market-row {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+  }
+
+  .offer-card {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 720px) {
+  .night-shell {
+    width: min(100% - 24px, 1440px);
+    padding-top: 14px;
+  }
+
+  .market-header {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet,
+  .refresh-button {
+    justify-self: stretch;
+  }
+
+  .market-row {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-card {
+    grid-template-rows: auto 190px auto;
+    min-height: 230px;
+    border-radius: 8px;
+    transform: none;
+  }
+
+  .offer-card > *,
+  .offer-card:hover,
+  .offer-card:focus-visible,
+  .offer-card.is-selected {
+    transform: none;
+  }
+
+  .weapon-art {
+    width: min(86%, 360px);
+    transform: rotate(-8deg) scale(1.15);
+  }
+
+  .detail-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .detail-panel button {
+    width: 100%;
+  }
+}
